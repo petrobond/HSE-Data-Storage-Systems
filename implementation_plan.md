@@ -208,7 +208,7 @@ Python-dataclass: `ColumnSpec(name,type,nullable)`, `ConstraintSpec(name,type,de
 | `scripts/gen_verify_schema.py` | Генерация `build/generated/verify_schema.sql` из `tests/expected_schema.json` |
 | `scripts/export_expected_schema.py` | Запись `tests/expected_schema.json` из `tests/model.py`; `--check` сравнивает с коммитом |
 | `scripts/collect_evidence.py` | Read-only прогон контрольных запросов через Trino, сборка `docs/evidence/*.md` и протокола с `test_id`, режимом, датой, `run_id`, ожидаемым/фактическим, статусом, длительностью, ≤5 примерами |
-| `scripts/make_model_diagram.py` | `docs/model.dot` → `docs/model.svg`/`docs/model.png` через `dot`; при отсутствии graphviz оставляет committed SVG и печатает предупреждение |
+| `scripts/make_model_diagram.py` | Управляемая SVG-компоновка ER-диаграммы: `docs/model.svg` и `docs/model.png` через `rsvg-convert`; при отсутствии `rsvg-convert` обновляет только SVG и печатает предупреждение |
 | `scripts/check_release_file.py` | UTF-8/LF, наличие обязательных секций и параметра, отсутствие `psql/docker/localhost/password//Users/`, отсутствие `DROP SCHEMA dds`, SHA-256 |
 
 ## 5. Тесты и эталоны
@@ -247,7 +247,7 @@ Python-dataclass: `ColumnSpec(name,type,nullable)`, `ConstraintSpec(name,type,de
 |---|---|
 | `docs/SPEC.md` | Обновление до 1.0: фактические типы, профиль, финальный блок параметров, ссылка на ER, подтверждение 61 поля |
 | `docs/PLAN.md` | Обновление статуса этапов 1–7 после прогонов |
-| `docs/model.dot`, `docs/model.svg`, `docs/model.png` | ER-диаграмма всех 20 таблиц с ключами и кардинальностями |
+| `docs/model.svg`, `docs/model.png` | ER-диаграмма всех 20 таблиц с ключами и кардинальностями |
 | `docs/evidence/README.md` | Индекс свидетельств и соответствие критериям |
 | `docs/evidence/environment.md` | Версии, каталоги, проверка возможностей Trino |
 | `docs/evidence/profile_tiny.md` | Профиль источника и выбранные даты |
@@ -403,7 +403,7 @@ Fixture `tests/fixtures/history_source.sql` повторяет таблицу о
 2. **Проба возможностей и профиль источника.** Написать `src/lib/env.py`, `src/lib/trino.py`, `src/lib/sqlsplit.py`, `src/wait_ready.py`, `src/probe_environment.py`; выполнить проверки `system.execute`, `system.query`, `TRUNCATE`, `to_hex(sha256(...))`, контрольный хеш M3, `current_timestamp(6)`, `DESCRIBE` восьми таблиц. Зафиксировать версии и digest образов в `docs/evidence/environment.md`.
    Ворота: запись из Trino видна в PostgreSQL; хеш совпал с `b34a9f8...`; создание и удаление тестовой таблицы с FK через `system.execute` проходит.
 
-3. **Модель и спецификация 1.0.** Написать `tests/model.py` (20 таблиц, 61 поле, ограничения), `scripts/export_expected_schema.py`, сгенерировать `tests/expected_schema.json`; `src/profile_tiny.py` → `tests/expected_profile.json` и `docs/evidence/profile_tiny.md`; выбрать 3 непустые даты, пустую дату и проверить непустой Q9 (`green`, `EUROPE`). Сгенерировать `docs/model.dot` и `docs/model.svg`; обновить `docs/SPEC.md` до 1.0 (фактические типы, параметры, ссылка на ER).
+3. **Модель и спецификация 1.0.** Написать `tests/model.py` (20 таблиц, 61 поле, ограничения), `scripts/export_expected_schema.py`, сгенерировать `tests/expected_schema.json`; `src/profile_tiny.py` → `tests/expected_profile.json` и `docs/evidence/profile_tiny.md`; выбрать 3 непустые даты, пустую дату и проверить непустой Q9 (`green`, `EUROPE`). Сгенерировать `docs/model.svg`/`docs/model.png`; обновить `docs/SPEC.md` до 1.0 (фактические типы, параметры, ссылка на ER).
    Ворота: `field_count()==61`; JSON содержит 20 таблиц DDS + 8 staging + 3 audit; `Expected_profile` совпадает с живым источником; диаграмма содержит 20 таблиц.
 
 4. **DDL, параметры и staging.** Реализовать `sql/00_preflight`, `sql/10_ddl/10..60`, `sql/20_batch`, `sql/30_stage/10..28`, генератор `scripts/gen_verify_schema.py` и `build/generated/verify_schema.sql`, `sql/10_ddl/70_dds_constraints.sql`. Собрать первый файл `make build` (FULL) и выполнить на чистой БД; проверить D1/D2: 20 таблиц, типы, повторный DDL.

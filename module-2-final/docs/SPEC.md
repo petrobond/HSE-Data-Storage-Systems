@@ -20,7 +20,7 @@
 | Параметры | `stg.run_context`: одна строка, `FULL + NULL` или `DAY + DATE`, монотонный `load_dts` |
 | Восстановление | 8 отношений, `EXCEPT ALL` в обе стороны; клиенты без заказов сохраняются |
 | История | fixture: цена пары (10,20) 30→31→31→30, версии 1→2→2→3, прибыль 60→56→56→60 |
-| ER | `docs/model.dot`, `docs/model.svg`, `docs/model.png` |
+| ER | `docs/model.svg`, `docs/model.png` |
 
 
 
