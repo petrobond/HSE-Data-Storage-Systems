@@ -1,0 +1,203 @@
+[
+  {
+    "test_id": "D1",
+    "name": "схема stg/dds/audit совпадает с expected_schema.json",
+    "expected": "(238, 0, 0)",
+    "actual": "(238, 0, 0)",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": [
+      "missing=[]",
+      "extra=[]"
+    ]
+  },
+  {
+    "test_id": "D1",
+    "name": "в dds ровно 20 base table",
+    "expected": "20",
+    "actual": "20",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F1",
+    "name": "staging FULL совпадает со счётчиками профиля",
+    "expected": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F1",
+    "name": "нет отклонённых строк на tiny",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F2",
+    "name": "восстановленные отношения совпадают по числу строк",
+    "expected": "{'customer': 1500, 'lineitem': 60175, 'nation': 25, 'orders': 15000, 'part': 2000, 'partsupp': 8000, 'region': 5, 'supplier': 100}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F2",
+    "name": "суммы totalprice/extendedprice совпадают",
+    "expected": "{'totalprice': '2127396830.02', 'extendedprice': '2152189760.47'}",
+    "actual": "{'totalprice': '2127396830.02', 'extendedprice': '2152189760.47'}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F2",
+    "name": "клиенты без заказов присутствуют в DDS",
+    "expected": "500",
+    "actual": "500",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F2",
+    "name": "audit.reconcile_result: все отношения без расхождений",
+    "expected": "{'customer': 0, 'lineitem': 0, 'nation': 0, 'orders': 0, 'part': 0, 'partsupp': 0, 'region': 0, 'supplier': 0}",
+    "actual": "{'customer': 0, 'lineitem': 0, 'nation': 0, 'orders': 0, 'part': 0, 'partsupp': 0, 'region': 0, 'supplier': 0}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M1",
+    "name": "field_map покрывает 61 исходное поле",
+    "expected": "61",
+    "actual": "61",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M1",
+    "name": "field_map ссылается только на 8 отношений источника",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "D3",
+    "name": "число физических ограничений dds",
+    "expected": "54",
+    "actual": "54",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "D2",
+    "name": "тип денежной суммы",
+    "expected": "decimal(18,2)",
+    "actual": "decimal(18,2)",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "D2",
+    "name": "тип времени наблюдения",
+    "expected": "timestamp(6) with time zone",
+    "actual": "timestamp(6) with time zone",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M3",
+    "name": "hk всех хабов совпадают с hashlib",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M3",
+    "name": "hk lnk_lineitem совпадают с hashlib",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M3",
+    "name": "hashdiff всех сателлитов совпадают с hashlib",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M2",
+    "name": "каждая позиция ссылается на существующую пару part_supplier",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M2",
+    "name": "нет совпавших hk у разных ключей",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "D3",
+    "name": "режим ограничений physical зафиксирован",
+    "expected": "physical",
+    "actual": "physical",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F3",
+    "name": "повтор FULL не изменил число строк",
+    "expected": "{'stg.region': 5, 'stg.nation': 25, 'stg.customer': 1500, 'stg.supplier': 100, 'stg.part': 2000, 'stg.partsupp': 8000, 'stg.orders': 15000, 'stg.lineitem': 60175, 'dds.hub_region': 5, 'dds.hub_nation': 25, 'dds.hub_customer': 1500, 'dds.hub_supplier': 100, 'dds.hub_part': 2000, 'dds.hub_order': 15000, 'dds.lnk_nation_region': 25, 'dds.lnk_customer_nation': 1500, 'dds.lnk_supplier_nation': 100, 'dds.lnk_order_customer': 15000, 'dds.lnk_part_supplier': 8000, 'dds.lnk_lineitem': 60175, 'dds.sat_region': 5, 'dds.sat_nation': 25, 'dds.sat_customer': 1500, 'dds.sat_supplier': 100, 'dds.sat_part': 2000, 'dds.sat_partsupp': 8000, 'dds.sat_order': 15000, 'dds.sat_lineitem': 60175}",
+    "actual": "{'stg.region': 5, 'stg.nation': 25, 'stg.customer': 1500, 'stg.supplier': 100, 'stg.part': 2000, 'stg.partsupp': 8000, 'stg.orders': 15000, 'stg.lineitem': 60175, 'dds.hub_region': 5, 'dds.hub_nation': 25, 'dds.hub_customer': 1500, 'dds.hub_supplier': 100, 'dds.hub_part': 2000, 'dds.hub_order': 15000, 'dds.lnk_nation_region': 25, 'dds.lnk_customer_nation': 1500, 'dds.lnk_supplier_nation': 100, 'dds.lnk_order_customer': 15000, 'dds.lnk_part_supplier': 8000, 'dds.lnk_lineitem': 60175, 'dds.sat_region': 5, 'dds.sat_nation': 25, 'dds.sat_customer': 1500, 'dds.sat_supplier': 100, 'dds.sat_part': 2000, 'dds.sat_partsupp': 8000, 'dds.sat_order': 15000, 'dds.sat_lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F3",
+    "name": "повтор FULL не вставил строк",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F3",
+    "name": "новый запуск отмечен COMPLETED",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  }
+]

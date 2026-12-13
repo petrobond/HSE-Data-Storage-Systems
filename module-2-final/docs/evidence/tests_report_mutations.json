@@ -1,0 +1,38 @@
+[
+  {
+    "test_id": "X5",
+    "name": "частичное соединение partsupp ломает Q9",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X5",
+    "name": "мутация lineitem_hash_without_linenumber обнаружена (M3)",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X5",
+    "name": "мутация lineitem_filter_by_shipdate обнаружена (J1)",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X5",
+    "name": "мутация exclude_customer_without_orders обнаружена (F2)",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  }
+]

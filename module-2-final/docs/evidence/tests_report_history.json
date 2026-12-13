@@ -1,0 +1,128 @@
+[
+  {
+    "test_id": "X3",
+    "name": "FULL контрольного примера: строки",
+    "expected": "{'region': 2, 'nation': 3, 'customer': 2, 'supplier': 2, 'part': 1, 'partsupp': 2, 'orders': 2, 'lineitem': 3}",
+    "actual": "{'region': 2, 'nation': 3, 'customer': 2, 'supplier': 2, 'part': 1, 'partsupp': 2, 'orders': 2, 'lineitem': 3}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "версий пары (10,20) после первого запуска",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "прибыль GERMANY после первого запуска",
+    "expected": "60.00",
+    "actual": "60.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "у пары (10,21) одна версия",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "версий после 31",
+    "expected": "2",
+    "actual": "2",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "прибыль GERMANY после 31",
+    "expected": "56.00",
+    "actual": "56.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "версия второго запуска содержит 31",
+    "expected": "31.00",
+    "actual": "31.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "повтор без изменения не создаёт версию",
+    "expected": "2",
+    "actual": "2",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "прибыль GERMANY после повтора",
+    "expected": "56.00",
+    "actual": "56.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "версий после возврата 30",
+    "expected": "3",
+    "actual": "3",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X3",
+    "name": "прибыль GERMANY после возврата 30",
+    "expected": "60.00",
+    "actual": "60.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X4",
+    "name": "Q9 source и DDS совпадают",
+    "expected": "0.00",
+    "actual": "0.00",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M2",
+    "name": "две одинаковые позиции заказа 100 дают два линка",
+    "expected": "2",
+    "actual": "2",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "X4",
+    "name": "трассировка одной позиции непустая",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  }
+]

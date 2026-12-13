@@ -1,0 +1,56 @@
+name: Module 2 DDS (Trino + PostgreSQL)
+
+on:
+  push:
+    branches: [main, dev, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  dds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: module-2-final
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Поднять Trino и PostgreSQL
+        run: |
+          cp .env.example .env
+          docker compose -f docker/compose.yaml up -d
+          python3 src/wait_ready.py
+
+      - name: Профиль и сборка
+        run: |
+          python3 src/profile_tiny.py --write
+          python3 scripts/build_sql.py
+          python3 scripts/check_release_file.py "dist/Бондарев_Петр_Итоговое_ДЗ_модуль_2_DDS_Data_Vault_Trino.sql"
+
+      - name: Обязательные проверки FULL и DAY
+        run: |
+          python3 tests/run_tests.py --suite full --rerun
+          python3 tests/run_tests.py --suite day
+
+      - name: Повтор, сбои и мутации
+        run: |
+          python3 tests/run_tests.py --suite replay
+          python3 tests/run_tests.py --suite mutations
+
+      - name: Релизный файл в чистом Compose-проекте
+        run: python3 tests/run_tests.py --suite release
+
+      - name: Протокол
+        if: always()
+        run: python3 scripts/collect_evidence.py || true
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: module-2-dds-evidence
+          path: |
+            module-2-final/docs/evidence/
+            module-2-final/dist/
+          if-no-files-found: warn

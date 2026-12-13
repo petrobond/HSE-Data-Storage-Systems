@@ -1,0 +1,7 @@
+{
+  "versions": [1, 2, 2, 3],
+  "profit_sequence": ["60.00", "56.00", "56.00", "60.00"],
+  "asof_run": 2,
+  "pair": [10, 20],
+  "other_pair_versions": 1
+}

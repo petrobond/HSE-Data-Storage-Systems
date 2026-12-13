@@ -1,0 +1,2018 @@
+{
+  "version": 1,
+  "snapshot": "tpch.tiny",
+  "catalog": "postgresql",
+  "tables": [
+    {
+      "schema": "audit",
+      "name": "reconcile_result",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        },
+        {
+          "name": "relation",
+          "type": "varchar(20)",
+          "nullable": false
+        },
+        {
+          "name": "diff_rows",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "checked_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "audit",
+      "name": "rejects",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        },
+        {
+          "name": "stage",
+          "type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "source_table",
+          "type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "key_text",
+          "type": "varchar(256)",
+          "nullable": true
+        },
+        {
+          "name": "reason",
+          "type": "varchar(128)",
+          "nullable": true
+        },
+        {
+          "name": "detected_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "audit",
+      "name": "run_events",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        },
+        {
+          "name": "event",
+          "type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "object_name",
+          "type": "varchar(64)",
+          "nullable": true
+        },
+        {
+          "name": "rows_read",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "rows_inserted",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "rows_rejected",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "event_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "details",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_mode",
+          "type": "varchar(4)",
+          "nullable": true
+        },
+        {
+          "name": "batch_date",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "dds",
+      "name": "hub_customer",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "custkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_customer_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_customer_custkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (custkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "hub_nation",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "nationkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_nation_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_nation_nationkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (nationkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "hub_order",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "orderkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_order_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_order_orderkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (orderkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "hub_part",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "partkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_part_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_part_partkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (partkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "hub_region",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "regionkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_region_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_region_regionkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (regionkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "hub_supplier",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "suppkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "hub_supplier_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "hub_supplier_suppkey_uk",
+          "type": "u",
+          "definition": "UNIQUE (suppkey)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_customer_nation",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "customer_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "nation_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_customer_nation_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_customer_nation_customer_uk",
+          "type": "u",
+          "definition": "UNIQUE (customer_hk)"
+        },
+        {
+          "name": "lnk_customer_nation_customer_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (customer_hk) REFERENCES dds.hub_customer(hk)"
+        },
+        {
+          "name": "lnk_customer_nation_nation_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (nation_hk) REFERENCES dds.hub_nation(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_lineitem",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "order_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "part_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "supplier_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "linenumber",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_lineitem_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_lineitem_supplier_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (supplier_hk) REFERENCES dds.hub_supplier(hk)"
+        },
+        {
+          "name": "lnk_lineitem_grain_uk",
+          "type": "u",
+          "definition": "UNIQUE (order_hk, linenumber)"
+        },
+        {
+          "name": "lnk_lineitem_part_supplier_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (part_hk, supplier_hk) REFERENCES dds.lnk_part_supplier(part_hk, supplier_hk)"
+        },
+        {
+          "name": "lnk_lineitem_order_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (order_hk) REFERENCES dds.hub_order(hk)"
+        },
+        {
+          "name": "lnk_lineitem_part_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (part_hk) REFERENCES dds.hub_part(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_nation_region",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "nation_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "region_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_nation_region_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_nation_region_nation_uk",
+          "type": "u",
+          "definition": "UNIQUE (nation_hk)"
+        },
+        {
+          "name": "lnk_nation_region_nation_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (nation_hk) REFERENCES dds.hub_nation(hk)"
+        },
+        {
+          "name": "lnk_nation_region_region_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (region_hk) REFERENCES dds.hub_region(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_order_customer",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "order_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "customer_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_order_customer_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_order_customer_order_uk",
+          "type": "u",
+          "definition": "UNIQUE (order_hk)"
+        },
+        {
+          "name": "lnk_order_customer_order_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (order_hk) REFERENCES dds.hub_order(hk)"
+        },
+        {
+          "name": "lnk_order_customer_customer_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (customer_hk) REFERENCES dds.hub_customer(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_part_supplier",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "part_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "supplier_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_part_supplier_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_part_supplier_grain_uk",
+          "type": "u",
+          "definition": "UNIQUE (part_hk, supplier_hk)"
+        },
+        {
+          "name": "lnk_part_supplier_part_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (part_hk) REFERENCES dds.hub_part(hk)"
+        },
+        {
+          "name": "lnk_part_supplier_supplier_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (supplier_hk) REFERENCES dds.hub_supplier(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "lnk_supplier_nation",
+      "columns": [
+        {
+          "name": "hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "supplier_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "nation_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "lnk_supplier_nation_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (hk)"
+        },
+        {
+          "name": "lnk_supplier_nation_supplier_uk",
+          "type": "u",
+          "definition": "UNIQUE (supplier_hk)"
+        },
+        {
+          "name": "lnk_supplier_nation_supplier_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (supplier_hk) REFERENCES dds.hub_supplier(hk)"
+        },
+        {
+          "name": "lnk_supplier_nation_nation_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (nation_hk) REFERENCES dds.hub_nation(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_customer",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "acctbal",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "mktsegment",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_customer_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_customer_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_customer(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_lineitem",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "extendedprice",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "discount",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "tax",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "returnflag",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "linestatus",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "shipdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "commitdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "receiptdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "shipinstruct",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "shipmode",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_lineitem_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_lineitem_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.lnk_lineitem(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_nation",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_nation_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_nation_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_nation(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_order",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "orderstatus",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "totalprice",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "orderdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "orderpriority",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "clerk",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "shippriority",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_order_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_order_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_order(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_part",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "mfgr",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "container",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "retailprice",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_part_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_part_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_part(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_partsupp",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "availqty",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "supplycost",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_partsupp_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_partsupp_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.lnk_part_supplier(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_region",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_region_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_region_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_region(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "dds",
+      "name": "sat_supplier",
+      "columns": [
+        {
+          "name": "parent_hk",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "hashdiff",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "acctbal",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "record_source",
+          "type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sat_supplier_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (parent_hk, load_dts)"
+        },
+        {
+          "name": "sat_supplier_parent_fk",
+          "type": "f",
+          "definition": "FOREIGN KEY (parent_hk) REFERENCES dds.hub_supplier(hk)"
+        }
+      ]
+    },
+    {
+      "schema": "stg",
+      "name": "customer",
+      "columns": [
+        {
+          "name": "custkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "varchar(40)",
+          "nullable": false
+        },
+        {
+          "name": "nationkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "acctbal",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "mktsegment",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(117)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "lineitem",
+      "columns": [
+        {
+          "name": "orderkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "partkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "suppkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "linenumber",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "extendedprice",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "discount",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "tax",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "returnflag",
+          "type": "varchar(1)",
+          "nullable": false
+        },
+        {
+          "name": "linestatus",
+          "type": "varchar(1)",
+          "nullable": false
+        },
+        {
+          "name": "shipdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "commitdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "receiptdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "shipinstruct",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "shipmode",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(44)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "nation",
+      "columns": [
+        {
+          "name": "nationkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "regionkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(152)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "orders",
+      "columns": [
+        {
+          "name": "orderkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "custkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "orderstatus",
+          "type": "varchar(1)",
+          "nullable": false
+        },
+        {
+          "name": "totalprice",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "orderdate",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "orderpriority",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "clerk",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "shippriority",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(79)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "part",
+      "columns": [
+        {
+          "name": "partkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(55)",
+          "nullable": false
+        },
+        {
+          "name": "mfgr",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "container",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "retailprice",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(23)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "partsupp",
+      "columns": [
+        {
+          "name": "partkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "suppkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "availqty",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "supplycost",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(199)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "region",
+      "columns": [
+        {
+          "name": "regionkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(152)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "run_context",
+      "columns": [
+        {
+          "name": "load_mode",
+          "type": "varchar(4)",
+          "nullable": false
+        },
+        {
+          "name": "batch_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "load_dts",
+          "type": "timestamp(6) with time zone",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "varchar(36)",
+          "nullable": false
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "schema": "stg",
+      "name": "supplier",
+      "columns": [
+        {
+          "name": "suppkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "varchar(40)",
+          "nullable": false
+        },
+        {
+          "name": "nationkey",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "acctbal",
+          "type": "double",
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "varchar(101)",
+          "nullable": true
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "field_map": [
+    {
+      "source": "region",
+      "field": "regionkey",
+      "target": "dds.hub_region.regionkey"
+    },
+    {
+      "source": "region",
+      "field": "name",
+      "target": "dds.sat_region.name"
+    },
+    {
+      "source": "region",
+      "field": "comment",
+      "target": "dds.sat_region.comment"
+    },
+    {
+      "source": "nation",
+      "field": "nationkey",
+      "target": "dds.hub_nation.nationkey"
+    },
+    {
+      "source": "nation",
+      "field": "name",
+      "target": "dds.sat_nation.name"
+    },
+    {
+      "source": "nation",
+      "field": "regionkey",
+      "target": "dds.lnk_nation_region.region_hk"
+    },
+    {
+      "source": "nation",
+      "field": "comment",
+      "target": "dds.sat_nation.comment"
+    },
+    {
+      "source": "customer",
+      "field": "custkey",
+      "target": "dds.hub_customer.custkey"
+    },
+    {
+      "source": "customer",
+      "field": "name",
+      "target": "dds.sat_customer.name"
+    },
+    {
+      "source": "customer",
+      "field": "address",
+      "target": "dds.sat_customer.address"
+    },
+    {
+      "source": "customer",
+      "field": "nationkey",
+      "target": "dds.lnk_customer_nation.nation_hk"
+    },
+    {
+      "source": "customer",
+      "field": "phone",
+      "target": "dds.sat_customer.phone"
+    },
+    {
+      "source": "customer",
+      "field": "acctbal",
+      "target": "dds.sat_customer.acctbal"
+    },
+    {
+      "source": "customer",
+      "field": "mktsegment",
+      "target": "dds.sat_customer.mktsegment"
+    },
+    {
+      "source": "customer",
+      "field": "comment",
+      "target": "dds.sat_customer.comment"
+    },
+    {
+      "source": "supplier",
+      "field": "suppkey",
+      "target": "dds.hub_supplier.suppkey"
+    },
+    {
+      "source": "supplier",
+      "field": "name",
+      "target": "dds.sat_supplier.name"
+    },
+    {
+      "source": "supplier",
+      "field": "address",
+      "target": "dds.sat_supplier.address"
+    },
+    {
+      "source": "supplier",
+      "field": "nationkey",
+      "target": "dds.lnk_supplier_nation.nation_hk"
+    },
+    {
+      "source": "supplier",
+      "field": "phone",
+      "target": "dds.sat_supplier.phone"
+    },
+    {
+      "source": "supplier",
+      "field": "acctbal",
+      "target": "dds.sat_supplier.acctbal"
+    },
+    {
+      "source": "supplier",
+      "field": "comment",
+      "target": "dds.sat_supplier.comment"
+    },
+    {
+      "source": "part",
+      "field": "partkey",
+      "target": "dds.hub_part.partkey"
+    },
+    {
+      "source": "part",
+      "field": "name",
+      "target": "dds.sat_part.name"
+    },
+    {
+      "source": "part",
+      "field": "mfgr",
+      "target": "dds.sat_part.mfgr"
+    },
+    {
+      "source": "part",
+      "field": "brand",
+      "target": "dds.sat_part.brand"
+    },
+    {
+      "source": "part",
+      "field": "type",
+      "target": "dds.sat_part.type"
+    },
+    {
+      "source": "part",
+      "field": "size",
+      "target": "dds.sat_part.size"
+    },
+    {
+      "source": "part",
+      "field": "container",
+      "target": "dds.sat_part.container"
+    },
+    {
+      "source": "part",
+      "field": "retailprice",
+      "target": "dds.sat_part.retailprice"
+    },
+    {
+      "source": "part",
+      "field": "comment",
+      "target": "dds.sat_part.comment"
+    },
+    {
+      "source": "partsupp",
+      "field": "partkey",
+      "target": "dds.lnk_part_supplier.part_hk"
+    },
+    {
+      "source": "partsupp",
+      "field": "suppkey",
+      "target": "dds.lnk_part_supplier.supplier_hk"
+    },
+    {
+      "source": "partsupp",
+      "field": "availqty",
+      "target": "dds.sat_partsupp.availqty"
+    },
+    {
+      "source": "partsupp",
+      "field": "supplycost",
+      "target": "dds.sat_partsupp.supplycost"
+    },
+    {
+      "source": "partsupp",
+      "field": "comment",
+      "target": "dds.sat_partsupp.comment"
+    },
+    {
+      "source": "orders",
+      "field": "orderkey",
+      "target": "dds.hub_order.orderkey"
+    },
+    {
+      "source": "orders",
+      "field": "custkey",
+      "target": "dds.lnk_order_customer.customer_hk"
+    },
+    {
+      "source": "orders",
+      "field": "orderstatus",
+      "target": "dds.sat_order.orderstatus"
+    },
+    {
+      "source": "orders",
+      "field": "totalprice",
+      "target": "dds.sat_order.totalprice"
+    },
+    {
+      "source": "orders",
+      "field": "orderdate",
+      "target": "dds.sat_order.orderdate"
+    },
+    {
+      "source": "orders",
+      "field": "orderpriority",
+      "target": "dds.sat_order.orderpriority"
+    },
+    {
+      "source": "orders",
+      "field": "clerk",
+      "target": "dds.sat_order.clerk"
+    },
+    {
+      "source": "orders",
+      "field": "shippriority",
+      "target": "dds.sat_order.shippriority"
+    },
+    {
+      "source": "orders",
+      "field": "comment",
+      "target": "dds.sat_order.comment"
+    },
+    {
+      "source": "lineitem",
+      "field": "orderkey",
+      "target": "dds.lnk_lineitem.order_hk"
+    },
+    {
+      "source": "lineitem",
+      "field": "partkey",
+      "target": "dds.lnk_lineitem.part_hk"
+    },
+    {
+      "source": "lineitem",
+      "field": "suppkey",
+      "target": "dds.lnk_lineitem.supplier_hk"
+    },
+    {
+      "source": "lineitem",
+      "field": "linenumber",
+      "target": "dds.lnk_lineitem.linenumber"
+    },
+    {
+      "source": "lineitem",
+      "field": "quantity",
+      "target": "dds.sat_lineitem.quantity"
+    },
+    {
+      "source": "lineitem",
+      "field": "extendedprice",
+      "target": "dds.sat_lineitem.extendedprice"
+    },
+    {
+      "source": "lineitem",
+      "field": "discount",
+      "target": "dds.sat_lineitem.discount"
+    },
+    {
+      "source": "lineitem",
+      "field": "tax",
+      "target": "dds.sat_lineitem.tax"
+    },
+    {
+      "source": "lineitem",
+      "field": "returnflag",
+      "target": "dds.sat_lineitem.returnflag"
+    },
+    {
+      "source": "lineitem",
+      "field": "linestatus",
+      "target": "dds.sat_lineitem.linestatus"
+    },
+    {
+      "source": "lineitem",
+      "field": "shipdate",
+      "target": "dds.sat_lineitem.shipdate"
+    },
+    {
+      "source": "lineitem",
+      "field": "commitdate",
+      "target": "dds.sat_lineitem.commitdate"
+    },
+    {
+      "source": "lineitem",
+      "field": "receiptdate",
+      "target": "dds.sat_lineitem.receiptdate"
+    },
+    {
+      "source": "lineitem",
+      "field": "shipinstruct",
+      "target": "dds.sat_lineitem.shipinstruct"
+    },
+    {
+      "source": "lineitem",
+      "field": "shipmode",
+      "target": "dds.sat_lineitem.shipmode"
+    },
+    {
+      "source": "lineitem",
+      "field": "comment",
+      "target": "dds.sat_lineitem.comment"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "test_id": "J1",
+    "name": "DAY(d1) завершён",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J1",
+    "name": "DAY(d1) отношения и зависимости",
+    "expected": "{'customer': 16, 'lineitem': 67, 'nation': 25, 'orders': 16, 'part': 66, 'partsupp': 66, 'region': 5, 'supplier': 48}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 16, 'supplier': 48, 'part': 66, 'partsupp': 66, 'orders': 16, 'lineitem': 67}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J1",
+    "name": "DAY(d1) суммы",
+    "expected": "{'totalprice': '2302515.01', 'extendedprice': '2323157.13'}",
+    "actual": "{'totalprice': '2302515.01', 'extendedprice': '2323157.13'}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J2",
+    "name": "повтор DAY(d1) не меняет счётчики",
+    "expected": "{'region': 5, 'nation': 25, 'customer': 16, 'supplier': 48, 'part': 66, 'partsupp': 66, 'orders': 16, 'lineitem': 67}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 16, 'supplier': 48, 'part': 66, 'partsupp': 66, 'orders': 16, 'lineitem': 67}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J2",
+    "name": "повтор DAY(d1) завершён",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J2",
+    "name": "повтор не вставил строк в hub_order/lnk_lineitem/sat_lineitem",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J2",
+    "name": "после d1,d1,d2 отношения совпадают с эталоном",
+    "expected": "{'customer': 32, 'lineitem': 127, 'nation': 25, 'orders': 32, 'part': 120, 'partsupp': 125, 'region': 5, 'supplier': 71}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 32, 'supplier': 71, 'part': 120, 'partsupp': 125, 'orders': 32, 'lineitem': 127}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J2",
+    "name": "reconcile после двух дней",
+    "expected": "{'customer': 0, 'lineitem': 0, 'nation': 0, 'orders': 0, 'part': 0, 'partsupp': 0, 'region': 0, 'supplier': 0}",
+    "actual": "{'customer': 0, 'lineitem': 0, 'nation': 0, 'orders': 0, 'part': 0, 'partsupp': 0, 'region': 0, 'supplier': 0}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J3",
+    "name": "пустой день завершён",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J3",
+    "name": "пустой день не изменил DDS",
+    "expected": "{'region': 5, 'nation': 25, 'customer': 32, 'supplier': 71, 'part': 120, 'partsupp': 125, 'orders': 32, 'lineitem': 127}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 32, 'supplier': 71, 'part': 120, 'partsupp': 125, 'orders': 32, 'lineitem': 127}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J4",
+    "name": "DAY без даты отвергнут до DML",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J5",
+    "name": "DAY→FULL совпадает с полным эталоном",
+    "expected": "{'customer': 1500, 'lineitem': 60175, 'nation': 25, 'orders': 15000, 'part': 2000, 'partsupp': 8000, 'region': 5, 'supplier': 100}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J5",
+    "name": "FULL→DAY не меняет полную DDS",
+    "expected": "{'customer': 1500, 'lineitem': 60175, 'nation': 25, 'orders': 15000, 'part': 2000, 'partsupp': 8000, 'region': 5, 'supplier': 100}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "J5",
+    "name": "накопленные DAY-данные после FULL остаются полными",
+    "expected": "{'customer': 1500, 'lineitem': 60175, 'nation': 25, 'orders': 15000, 'part': 2000, 'partsupp': 8000, 'region': 5, 'supplier': 100}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  }
+]

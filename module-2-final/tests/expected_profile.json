@@ -1,0 +1,229 @@
+{
+  "generated_from": "tpch.tiny",
+  "counts": {
+    "region": 5,
+    "nation": 25,
+    "customer": 1500,
+    "supplier": 100,
+    "part": 2000,
+    "partsupp": 8000,
+    "orders": 15000,
+    "lineitem": 60175
+  },
+  "sums": {
+    "totalprice": "2127396830.02",
+    "extendedprice": "2152189760.47"
+  },
+  "date_stats": {
+    "min": "1992-01-01",
+    "max": "1998-08-02",
+    "distinct": 2401,
+    "top": [
+      {
+        "date": "1995-09-16",
+        "orders": 16
+      },
+      {
+        "date": "1995-12-19",
+        "orders": 16
+      },
+      {
+        "date": "1993-04-21",
+        "orders": 15
+      }
+    ],
+    "empty_candidate": "1994-07-20",
+    "year_boundary": [
+      "1992-01-01",
+      "1992-12-31",
+      "1993-01-01",
+      "1993-12-31"
+    ]
+  },
+  "demo_dates": [
+    "1995-09-16",
+    "1995-12-19",
+    "1993-04-21"
+  ],
+  "q9_baseline": {
+    "rows": 35,
+    "groups": [
+      {
+        "nation": "FRANCE",
+        "year": 1992,
+        "amount": "199131.20"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1993,
+        "amount": "231878.62"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1994,
+        "amount": "197695.24"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1995,
+        "amount": "116394.79"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1996,
+        "amount": "175882.89"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1997,
+        "amount": "249664.76"
+      },
+      {
+        "nation": "FRANCE",
+        "year": 1998,
+        "amount": "135723.41"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1992,
+        "amount": "387240.09"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1993,
+        "amount": "327154.94"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1994,
+        "amount": "250107.67"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1995,
+        "amount": "378106.08"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1996,
+        "amount": "335634.59"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1997,
+        "amount": "393833.47"
+      },
+      {
+        "nation": "GERMANY",
+        "year": 1998,
+        "amount": "172741.10"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1992,
+        "amount": "505488.95"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1993,
+        "amount": "883158.51"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1994,
+        "amount": "540702.55"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1995,
+        "amount": "408657.12"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1996,
+        "amount": "732001.56"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1997,
+        "amount": "569806.56"
+      },
+      {
+        "nation": "ROMANIA",
+        "year": 1998,
+        "amount": "357824.55"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1992,
+        "amount": "289868.66"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1993,
+        "amount": "308993.96"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1994,
+        "amount": "301791.01"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1995,
+        "amount": "360538.06"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1996,
+        "amount": "430049.58"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1997,
+        "amount": "314972.04"
+      },
+      {
+        "nation": "RUSSIA",
+        "year": 1998,
+        "amount": "34448.64"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1992,
+        "amount": "60882.31"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1993,
+        "amount": "122103.11"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1994,
+        "amount": "239161.21"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1995,
+        "amount": "181310.88"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1996,
+        "amount": "231152.86"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1997,
+        "amount": "252509.74"
+      },
+      {
+        "nation": "UNITED KINGDOM",
+        "year": 1998,
+        "amount": "80437.65"
+      }
+    ],
+    "total_amount": "10757048.36"
+  }
+}

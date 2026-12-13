@@ -1,0 +1,47 @@
+[
+  {
+    "test_id": "P1",
+    "name": "две сборки совпадают по SHA-256",
+    "expected": "e510503d2e506d2ab452f5a1e7316f7ec124b1558684081f09a64252dcbba0d3",
+    "actual": "e510503d2e506d2ab452f5a1e7316f7ec124b1558684081f09a64252dcbba0d3",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "P1",
+    "name": "FULL в чистом проекте: staging",
+    "expected": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "actual": "{'region': 5, 'nation': 25, 'customer': 1500, 'supplier': 100, 'part': 2000, 'partsupp': 8000, 'orders': 15000, 'lineitem': 60175}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "P1",
+    "name": "FULL в чистом проекте: сверка",
+    "expected": "{'region': 0, 'nation': 0, 'customer': 0, 'supplier': 0, 'part': 0, 'partsupp': 0, 'orders': 0, 'lineitem': 0}",
+    "actual": "{'region': 0, 'nation': 0, 'customer': 0, 'supplier': 0, 'part': 0, 'partsupp': 0, 'orders': 0, 'lineitem': 0}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "P1",
+    "name": "DAY в чистом проекте: отношения",
+    "expected": "{'customer': 16, 'lineitem': 67, 'nation': 25, 'orders': 16, 'part': 66, 'partsupp': 66, 'region': 5, 'supplier': 48}",
+    "actual": "{'nation': 25, 'region': 5, 'lineitem': 67, 'partsupp': 66, 'customer': 16, 'orders': 16, 'part': 66, 'supplier': 48}",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "P1",
+    "name": "протокол релиза записан",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  }
+]

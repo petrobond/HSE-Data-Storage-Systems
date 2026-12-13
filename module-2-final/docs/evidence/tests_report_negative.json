@@ -1,0 +1,63 @@
+[
+  {
+    "test_id": "D3",
+    "name": "дубликат PK отвергнут PostgreSQL",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "D3",
+    "name": "осиротевшая ссылка отвергнута PostgreSQL",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "M3",
+    "name": "NULL в ключе отвергается эталоном",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": []
+  },
+  {
+    "test_id": "F1",
+    "name": "негативный вход rejects_invalid_fk.sql отвергнут с причиной",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": [
+      "('orderkey not in orders',)"
+    ]
+  },
+  {
+    "test_id": "F1",
+    "name": "негативный вход rejects_duplicate_pk.sql отвергнут с причиной",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": [
+      "('duplicate business key',)",
+      "('hash collision',)"
+    ]
+  },
+  {
+    "test_id": "F1",
+    "name": "негативный вход rejects_wrong_pair.sql отвергнут с причиной",
+    "expected": "True",
+    "actual": "True",
+    "status": "PASS",
+    "duration": 0.0,
+    "samples": [
+      "('partkey,suppkey not in partsupp',)"
+    ]
+  }
+]
